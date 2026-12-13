@@ -197,6 +197,69 @@ $$('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
   requestAnimationFrame(step);
 }));
 
+// SVG motion (the alumni rocket) rests when people ask for reduced motion
+if (reduceMotion) $$('animateMotion').forEach(m => m.remove());
+
+// ─── PROSPECTUS VIEWER (Sponsor) ───────────────────────────
+// "Read the prospectus" opens the pages in a themed window instead of the browser's PDF viewer.
+(function prospectusViewer() {
+  const dlg = $('#prospectus-viewer');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const scroller = $('.pv-pages', dlg), pages = $$('.pv-page', dlg), thumbs = $$('.pv-rail button', dlg);
+  const num = $('.pv-count b', dlg), prev = $('.pv-prev', dlg), next = $('.pv-next', dlg);
+  let current = 1, opener = null;
+  const mark = n => {
+    current = n;
+    num.textContent = n;
+    prev.disabled = n === 1;
+    next.disabled = n === pages.length;
+    thumbs.forEach((t, i) => t.setAttribute('aria-current', i === n - 1 ? 'true' : 'false'));
+  };
+  const go = n => {
+    n = Math.min(pages.length, Math.max(1, n));
+    pages[n - 1].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    thumbs[n - 1].scrollIntoView({ block: 'nearest' });
+    mark(n);
+  };
+  const seen = new Map();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => seen.set(e.target, e.intersectionRatio));
+    let best = current, ratio = 0;
+    pages.forEach((p, i) => { const r = seen.get(p) || 0; if (r > ratio) { ratio = r; best = i + 1; } });
+    if (ratio > 0 && best !== current) mark(best);
+  }, { root: scroller, threshold: [0, .25, .5, .75, 1] });
+  pages.forEach(p => io.observe(p));
+
+  $$('a[data-prospectus]').forEach(a => a.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    opener = a;
+    document.documentElement.classList.add('pv-open');
+    dlg.showModal();
+    scroller.scrollTop = 0;
+    mark(1);
+  }));
+  dlg.addEventListener('close', () => {
+    document.documentElement.classList.remove('pv-open');
+    if (opener) opener.focus();
+  });
+  $('.pv-close', dlg).addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  thumbs.forEach((t, i) => t.addEventListener('click', () => go(i + 1)));
+  dlg.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (step) { e.preventDefault(); go(current + step); }
+    else if (e.key === 'Home') { e.preventDefault(); go(1); }
+    else if (e.key === 'End') { e.preventDefault(); go(pages.length); }
+  });
+})();
+
 // ─── WORK PAGE TABS ───────────────────────────────────────
 (function tabs() {
   const btns = $$('.tab-btn');

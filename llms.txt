@@ -1,6 +1,6 @@
-# South Brunswick High School Aerospace Club (SBHS Aerospace Club)
+# South Brunswick High School Aerospace Club (SB Aerospace, SBHS Aerospace Club)
 
-> Student-run aerospace club at South Brunswick High School in Monmouth Junction, New Jersey. Members build competition rockets and work on electronics, CAD, code, and science payloads across seven competition teams and a research team.
+> The official, student-run aerospace club at South Brunswick High School in Monmouth Junction, New Jersey, also known as SB Aerospace. Members build competition rockets and work on electronics, CAD, code, and science payloads across seven competition teams and a research team.
 
 - Website: https://sbaerospace.vercel.app/
 - Email: sbhsaerospace@gmail.com
@@ -11,17 +11,21 @@
 ## Pages
 
 - [Home](https://sbaerospace.vercel.app/): what the club does, this year's competitions, and the next general meeting
-- [About](https://sbaerospace.vercel.app/about.html): how the club started, how meetings work, and common questions
+- [About](https://sbaerospace.vercel.app/about.html): how the club started, how meetings work, where alumni went to college, and common questions
 - [Work](https://sbaerospace.vercel.app/projects.html): the ARC airbrake system and Rocket++ flight code, the NASA TechRise NDVI payload, CFD studies, and CircuitSpace
 - [Club](https://sbaerospace.vercel.app/club.html): the student board and how to join as a general member
 - [Teams](https://sbaerospace.vercel.app/teams.html): American Rocketry Challenge (2 teams), NASA TechRise, Cubes in Space, Genes in Space (2 teams), a drone team that is building its own drone, and a research team
 - [Tryouts](https://sbaerospace.vercel.app/tryouts.html): how competitive team tryouts work
-- [Sponsor](https://sbaerospace.vercel.app/sponsor.html): how to support the club
+- [Sponsor](https://sbaerospace.vercel.app/sponsor.html): sponsorship tiers from $500 to $5,000, where the money goes, past support, and the 2026-27 sponsorship prospectus
+- [Sponsorship prospectus (PDF)](https://sbaerospace.vercel.app/assets/docs/sbhs-aerospace-sponsorship-prospectus-2026-27.pdf): the club's 2026-27 prospectus for sponsors
 - [Contact](https://sbaerospace.vercel.app/contact.html): email and social links
 
 ## About the club
 
 - South Brunswick High School approved the Aerospace Club as an official school club in fall 2026. Any SBHS student can join as a general member.
-- Before the ARC team moved to the school club, members competed as South Brunswick Aerospace Club, a nonprofit. Under that name, teams made the American Rocketry Challenge National Finals in 2024, 2025, and 2026.
-- The club's NDVI payload was picked as a NASA TechRise Student Challenge winner in January 2026.
+- The club has 155+ members, including 35+ competitive members, across 6 competitions and 8 teams in 2026-27.
+- The club's NDVI payload was picked as a NASA TechRise Student Challenge winner in January 2026, which came with $1,500 and mentorship from NASA engineers.
+- Members teach free aeronautics workshops at the public library and online.
+- Former members have gone on to study at Purdue University, the University of Illinois Urbana-Champaign, the University of Maryland, and Rutgers University.
+- Earlier American Rocketry Challenge results (National Finals in 2024, 2025, and 2026) were earned by members competing as South Brunswick Aerospace Club, a nonprofit, before the ARC team moved to the school club.
 - The research team's paper, CanyonBench-Trace: Testing Spatial Grounding in Aerial Vision-Language Models under Controlled Camera Geometry, was accepted to the AAAI 2027 GSR-VLM Workshop in December 2026.
