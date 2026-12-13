@@ -103,7 +103,9 @@ p:last-child { margin-bottom: 0; }
 ul, ol { margin: 0; padding: 0; }
 code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--sky-tint); padding: .1em .35em; border-radius: 5px; }
 strong { font-weight: 700; }
-::selection { background: var(--sun); color: var(--ink); }
+/* highlights always carry dark text (light text on yellow is unreadable); dark mode uses a calmer, deeper gold so the block doesn't glare against the navy */
+::selection { background: #eab845; color: #0a1420; text-shadow: none; }
+[data-theme="light"] ::selection { background: var(--sun); color: #13202e; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
 
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 300; background: var(--red); color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
@@ -590,8 +592,9 @@ figure figcaption { margin-top: 10px; padding: 0 6px; }
 /* ── Club ───────────────────────────────────────────────── */
 .board-officers, .board-members { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .board-officers { margin-bottom: 20px; }
-.board-card { display: grid; grid-template-columns: 54px 1fr; column-gap: 16px; align-items: center; padding: 16px 18px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+.board-card { display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; align-items: center; align-content: center; padding: 16px 18px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
 .board-card .team-initials { grid-row: span 3; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--disc); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.05rem;  }
+.board-photo { grid-row: span 3; display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--disc); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--line); }
 .board-card h3 { font-size: 1.25rem; }
 .board-role { font-weight: 800; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--red-dark); margin: 2px 0; }
 .board-teams { font-size: .95rem; color: var(--ink-2); line-height: 1.45; }
@@ -624,29 +627,36 @@ figure figcaption { margin-top: 10px; padding: 0 6px; }
 .skill-item:hover .skill-svg { transform: translateY(-3px); }
 .skill-item h3 { font-size: 1.3rem; margin: 6px 0 .3em; }
 .skill-item h3 span { margin-right: .3em; color: var(--red-dark); }
-.skill-svg .sk-spin, .skill-svg .sk-nudge, .skill-svg .sk-lift, .skill-svg .sk-scan, .skill-svg .sk-bubble, .skill-svg .sk-blink, .skill-svg .sk-flame, .skill-svg .sk-stream, .skill-svg .sk-flow { transform-box: fill-box; transform-origin: center; }
+.skill-svg .sk-spin, .skill-svg .sk-nudge, .skill-svg .sk-lift, .skill-svg .sk-scan, .skill-svg .sk-bubble, .skill-svg .sk-blink, .skill-svg .sk-flame, .skill-svg .sk-stream, .skill-svg .sk-flow, .skill-svg .sk-twist { transform-box: fill-box; transform-origin: center; }
 .skill-svg .sk-flame { transform-origin: top center; }
-.skill-svg .sk-bubble { opacity: 1; }
-.skill-item:hover .sk-spin { animation: sk-spin 2.6s linear infinite; }
-.skill-item:hover .sk-nudge { animation: sk-nudge .5s ease-in-out infinite alternate; }
-.skill-item:hover .sk-lift { animation: sk-bob .55s ease-in-out infinite alternate; }
-.skill-item:hover .sk-scan { animation: sk-scan 1.8s ease-in-out infinite; }
-.skill-item:hover .sk-bubble { animation: sk-rise 1.3s ease-in infinite; }
-.skill-item:hover .sk-bubble.b2 { animation-delay: .45s; }
-.skill-item:hover .sk-bubble.b3 { animation-delay: .9s; }
-.skill-item:hover .sk-blink { animation: sk-blink .9s steps(1) infinite; }
-.skill-item:hover .sk-flame { animation: sk-flame .18s ease-in-out infinite alternate; }
-.skill-item:hover .sk-stream { animation: sk-stream .6s ease-in-out infinite alternate; }
-.skill-item:hover .sk-flow { animation: sk-flow .7s ease-in-out infinite alternate; }
+.skill-svg .sk-code { stroke-dasharray: 1 1.2; stroke-dashoffset: 0; }
+/* each loop begins and ends at the icon's resting pose, so letting go just lets the current loop finish */
+.skill-item.sk-play .sk-spin { animation: sk-spin 2.6s linear infinite; }
+.skill-item.sk-play .sk-nudge { animation: sk-nudge 1s ease-in-out infinite; }
+.skill-item.sk-play .sk-lift { animation: sk-bob 1.1s ease-in-out infinite; }
+.skill-item.sk-play .sk-scan { animation: sk-scan 1.8s ease-in-out infinite; }
+.skill-item.sk-play .sk-bubble { animation: sk-rise 1.5s ease-in-out infinite; }
+.skill-item.sk-play .sk-bubble.b2 { animation-delay: .5s; }
+.skill-item.sk-play .sk-bubble.b3 { animation-delay: 1s; }
+.skill-item.sk-play .sk-blink { animation: sk-blink .9s steps(1) infinite; }
+.skill-item.sk-play .sk-flame { animation: sk-flame .36s ease-in-out infinite; }
+.skill-item.sk-play .sk-stream { animation: sk-stream 1.2s ease-in-out infinite; }
+.skill-item.sk-play .sk-flow { animation: sk-flow 1.4s ease-in-out infinite; }
+.skill-item.sk-play .sk-code { animation: sk-type 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+.skill-item.sk-play .sk-rung { animation: sk-rung 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .1s); }
+.skill-item.sk-play .sk-twist { animation: sk-twist 1.6s ease-in-out infinite; }
 @keyframes sk-spin { to { transform: rotate(360deg); } }
-@keyframes sk-nudge { to { transform: translate(-2px, 2px); } }
-@keyframes sk-bob { to { transform: translateY(-2.5px); } }
+@keyframes sk-nudge { 0%, 100% { transform: none; } 50% { transform: translate(-2px, 2px); } }
+@keyframes sk-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-2.5px); } }
 @keyframes sk-scan { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-7px, -8px); } 70% { transform: translate(-12px, -1px); } }
-@keyframes sk-rise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-15px); opacity: 0; } }
+@keyframes sk-rise { 0% { transform: none; opacity: 1; } 62% { transform: translateY(-15px); opacity: 0; } 63% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes sk-blink { 50% { opacity: 0; } }
-@keyframes sk-flame { to { transform: scaleY(1.3); } }
-@keyframes sk-stream { to { transform: translateY(3px); } }
-@keyframes sk-flow { to { transform: translateX(2.5px); } }
+@keyframes sk-flame { 0%, 100% { transform: none; } 50% { transform: scaleY(1.3); } }
+@keyframes sk-stream { 0%, 100% { transform: none; } 50% { transform: translateY(3px); } }
+@keyframes sk-flow { 0%, 100% { transform: none; } 50% { transform: translateX(2.5px); } }
+@keyframes sk-type { 0%, 8% { stroke-dashoffset: 0; } 22%, 42% { stroke-dashoffset: 1.1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sk-rung { 0%, 100% { stroke: #ffd04d; } 32% { stroke: #2aa7a1; } }
+@keyframes sk-twist { 0%, 100% { transform: none; } 50% { transform: scaleX(.82); } }
 .skill-item p { color: var(--ink-2); font-size: .99rem; margin: 0; }
 .comp-table-wrap { overflow-x: auto; padding: 6px 4px; }
 .comp-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .97rem; }

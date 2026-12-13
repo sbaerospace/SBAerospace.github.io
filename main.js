@@ -304,6 +304,33 @@ $$('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { stop(); ready(); });
 })();
 
+// ─── SKILL ICON MOTION (Club) ──────────────────────────────
+// Hovering a skill starts its icon's loops. Leaving doesn't cut them off: each loop runs to the end of
+// its current pass, which is the icon's resting pose, and only then stops. Coming back mid-finish keeps going.
+$$('.skill-item').forEach(item => {
+  let held = [], stopping = false;
+  item.addEventListener('pointerenter', () => {
+    if (item.classList.contains('sk-play')) {
+      stopping = false;
+      held.forEach(a => { a.effect.updateTiming({ iterations: Infinity }); if (a.playState !== 'running') a.play(); });
+    } else {
+      item.classList.add('sk-play');
+    }
+  });
+  item.addEventListener('pointerleave', () => {
+    held = item.getAnimations({ subtree: true }).filter(a => a.animationName);
+    if (!held.length) { item.classList.remove('sk-play'); return; }
+    stopping = true;
+    held.forEach(a => {
+      const pass = a.effect.getComputedTiming().currentIteration;
+      a.effect.updateTiming({ iterations: (pass == null ? 0 : pass) + 1 });
+    });
+    Promise.allSettled(held.map(a => a.finished)).then(() => {
+      if (stopping) { stopping = false; item.classList.remove('sk-play'); }
+    });
+  });
+});
+
 // ─── ALUMNI PATCH FLIP (About) ─────────────────────────────
 // Hover (or tap, or keyboard focus) turns a patch over to its ranking; letting go keeps it
 // turning the same way back to the front, then the angle quietly resets so it never winds up.

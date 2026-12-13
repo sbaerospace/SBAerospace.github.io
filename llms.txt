@@ -14,7 +14,7 @@
 - [About](https://sbaerospace.vercel.app/about.html): how the club started, how meetings work, where alumni went to college, and common questions
 - [Work](https://sbaerospace.vercel.app/projects.html): the ARC airbrake system and Rocket++ flight code, the NASA TechRise NDVI payload, CFD studies, and CircuitSpace
 - [Club](https://sbaerospace.vercel.app/club.html): the student board and how to join as a general member
-- [Teams](https://sbaerospace.vercel.app/teams.html): American Rocketry Challenge (2 teams), NASA TechRise, Cubes in Space, Genes in Space (2 teams), a drone team that is building its own drone, and a research team
+- [Teams](https://sbaerospace.vercel.app/teams.html): American Rocketry Challenge (2 teams), NASA TechRise, a research team, a drone team that is building its own drone, Cubes in Space, and Genes in Space (2 teams)
 - [Tryouts](https://sbaerospace.vercel.app/tryouts.html): how competitive team tryouts work
 - [Sponsor](https://sbaerospace.vercel.app/sponsor.html): sponsorship tiers from $500 to $5,000, where the money goes, past support, and the 2026-27 sponsorship prospectus
 - [Sponsorship prospectus (PDF)](https://sbaerospace.vercel.app/assets/docs/sbhs-aerospace-sponsorship-prospectus-2026-27.pdf): the club's 2026-27 prospectus for sponsors
