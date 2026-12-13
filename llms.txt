@@ -26,6 +26,6 @@
 - The club has 155+ members, including 35+ competitive members, across 6 competitions and 8 teams in 2026-27.
 - The club's NDVI payload was picked as a NASA TechRise Student Challenge winner in January 2026, which came with $1,500 and mentorship from NASA engineers.
 - Members teach free aeronautics workshops at the public library and online.
-- Former members have gone on to study at Purdue University, the University of Illinois Urbana-Champaign, the University of Maryland, and Rutgers University.
+- Former members have gone on to study at the University of Illinois Urbana-Champaign, Purdue University, the University of Maryland, and Rutgers University.
 - Earlier American Rocketry Challenge results (National Finals in 2024, 2025, and 2026) were earned by members competing as South Brunswick Aerospace Club, a nonprofit, before the ARC team moved to the school club.
 - The research team's paper, CanyonBench-Trace: Testing Spatial Grounding in Aerial Vision-Language Models under Controlled Camera Geometry, was accepted to the AAAI 2027 GSR-VLM Workshop in December 2026.

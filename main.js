@@ -197,8 +197,143 @@ $$('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
   requestAnimationFrame(step);
 }));
 
-// SVG motion (the alumni rocket) rests when people ask for reduced motion
-if (reduceMotion) $$('animateMotion').forEach(m => m.remove());
+// ─── ALUMNI LAUNCH FIELD (About) ───────────────────────────
+// The rocket leaves the rail, flies over the school patches, comes down under its chute,
+// and the recovery crew runs it back to the rail. Under reduced motion it just sits on the rail.
+(function alumniLaunch() {
+  const box = $('.alumni');
+  const svg = box && $('.alumni-scene', box);
+  if (!svg || !svg.createSVGPoint) return;
+  const list = $('.alumni-list', box), trail = $('.trail', svg);
+  const ground = $('.ground', svg), back = $('.ground-back', svg), edge = $('.ground-edge', svg);
+  const legs = $('.rail-legs', svg), plate = $('.rail-plate', svg), rod = $('.rail-rod', svg);
+  const crew = $('.crew', svg), chute = $('.chute', svg), flyer = $('.flyer', svg);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const smooth = p => p * p * (3 - 2 * p);
+  // runs: speed ramps up over the first stretch, holds, and ramps down into the stop
+  const RAMP = .2;
+  const glide = p => p < RAMP ? p * p / (2 * RAMP) / (1 - RAMP)
+    : p > 1 - RAMP ? 1 - (1 - p) * (1 - p) / (2 * RAMP) / (1 - RAMP)
+    : (p - RAMP / 2) / (1 - RAMP);
+  const pace = p => Math.min(1, p / RAMP, (1 - p) / RAMP);
+  const put = (el, x, y, rot = 0, sx = 1) => el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx} 1)`);
+  let g = null, phases = [], total = 0, raf = 0, startAt = 0, elapsed = 0, onScreen = false;
+
+  const rocket = (x, y, rot, burn) => { put(flyer, x, y, rot); flyer.classList.toggle('burn', !!burn); };
+  const team = (x, dir, run, carry, speed = 1) => {
+    put(crew, x, g.gy, 0, dir);
+    crew.classList.toggle('run', !!run);
+    crew.classList.toggle('carry', !!carry);
+    if (run) crew.getAnimations({ subtree: true }).forEach(a => { a.playbackRate = .3 + .7 * speed; });
+  };
+  const canopy = (x, y, s, o) => { chute.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})`); chute.style.opacity = o; };
+  const along = len => {
+    const p = trail.getPointAtLength(len);
+    const a = trail.getPointAtLength(Math.max(0, len - .5)), b = trail.getPointAtLength(Math.min(g.L, len + .5));
+    return { x: p.x, y: p.y, rot: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90 };
+  };
+
+  function layout() {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return false;
+    const br = box.getBoundingClientRect(), lr = list.getBoundingClientRect();
+    const gy = H - 24, x0 = Math.max(16, (lr.left - br.left) / 2), x1 = W - Math.max(16, (br.right - lr.right) / 2);
+    const y0 = gy - 38, y1 = gy - 22, top = 18, xm = (x0 + x1) / 2, k = H > W * .8 ? .85 : .45; // tall phone layout: squarer corners clear the patches
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const up = `M${x0} ${y0} C${x0} ${top} ${xm - k * (xm - x0)} ${top} ${xm} ${top}`;
+    trail.setAttribute('d', up);
+    const L1 = trail.getTotalLength();
+    trail.setAttribute('d', `${up} C${xm + k * (x1 - xm)} ${top} ${x1} ${top} ${x1} ${y1}`);
+    edge.setAttribute('d', `M12 ${gy + 1.5} H${W - 12}`);
+    ground.setAttribute('d', `M0 ${gy + 12} Q0 ${gy} 12 ${gy} H${W - 12} Q${W} ${gy} ${W} ${gy + 12} V${H} H0 Z`);
+    back.setAttribute('d', `M10 ${gy + 2} C${W * .18} ${gy - 12} ${W * .34} ${gy - 12} ${W * .5} ${gy - 1} C${W * .66} ${gy - 14} ${W * .84} ${gy - 11} ${W - 10} ${gy + 2} Z`);
+    legs.setAttribute('d', `M${x0 + 8} ${gy - 15} L${x0 - 4} ${gy} M${x0 + 8} ${gy - 15} L${x0 + 20} ${gy} M${x0 + 8} ${gy - 15} V${gy}`);
+    plate.setAttribute('x', x0 - 10); plate.setAttribute('y', gy - 16);
+    rod.setAttribute('x1', x0 + 8); rod.setAttribute('x2', x0 + 8); rod.setAttribute('y1', gy - 15); rod.setAttribute('y2', gy - 74);
+    g = { W, H, gy, x0, x1, y0, y1, L1, L: trail.getTotalLength(), rest: x0 + 46, pick: x1 - 22, load: x0 + 26 };
+    g.Ld = g.L1 + (g.L - g.L1) * .32; g.rd = along(g.Ld).rot;
+    const N = 240, S = [], T = [0], slow = .3;
+    const speed = s => s < g.L1 ? slow + (1 - slow) * Math.pow((g.L1 - s) / g.L1, 1.5) : slow + (.6 - slow) * Math.pow((s - g.L1) / (g.Ld - g.L1), 1.3);
+    for (let i = 0; i <= N; i++) S.push(g.Ld * i / N);
+    for (let i = 1; i <= N; i++) T.push(T[i - 1] + (S[i] - S[i - 1]) * 2 / (speed(S[i]) + speed(S[i - 1])));
+    g.flight = p => {
+      const t = p * T[N]; let lo = 0, hi = N;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= t) lo = m; else hi = m; }
+      return lerp(S[lo], S[hi], (t - T[lo]) / ((T[hi] - T[lo]) || 1));
+    };
+    const run1 = Math.max(950, (g.pick - g.rest) / .4), run2 = Math.max(1150, (g.pick - g.load) / .325);
+    phases = [
+      [1300, () => { rocket(g.x0, g.y0, 0); team(g.rest, 1); canopy(g.x0, g.y0, .2, 0); }],
+      [2900, p => { const s = g.flight(p), a = along(s); rocket(a.x, a.y, a.rot, s < g.L1 * .55); }],
+      [2400, p => {
+        const a = along(lerp(g.Ld, g.L, p)), hang = 1 - smooth(Math.min(1, p / .3));
+        const rot = g.rd * hang + Math.sin(p * Math.PI * 4) * 6 * (1 - p), rr = rot * Math.PI / 180;
+        rocket(a.x, a.y, rot);
+        canopy(a.x + 22 * Math.sin(rr), a.y - 22 * Math.cos(rr), Math.min(1, .25 + p * 6), 1);
+      }],
+      [500, p => {
+        const f = smooth(p) * -90, r = f * Math.PI / 180;
+        rocket(g.x1 + 22 * Math.sin(r), g.gy - 22 * Math.cos(r) - 3.5 * Math.abs(Math.sin(r)), f);
+        canopy(g.x1 + 10 * p, lerp(g.y1 - 22, g.gy - 8, p), lerp(1, .5, p), 1 - p);
+      }],
+      [run1, p => { rocket(g.pick, g.gy - 3.5, -90); team(lerp(g.rest, g.pick, glide(p)), 1, true, false, pace(p)); }],
+      [300, p => { rocket(g.pick, lerp(g.gy - 3.5, g.gy - 33, smooth(p)), -90); team(g.pick, -1, false, true); }],
+      [run2, p => { const x = lerp(g.pick, g.load, glide(p)); rocket(x, g.gy - 33, -90); team(x, -1, true, true, pace(p)); }],
+      [550, p => { const e = smooth(p); rocket(lerp(g.load, g.x0, e), lerp(g.gy - 33, g.y0, e), lerp(-90, 0, e)); team(g.load, -1, false, p < .5); }],
+      [700, p => { rocket(g.x0, g.y0, 0); team(lerp(g.load, g.rest, smooth(p)), 1, p < .95, false, Math.min(1, .4 + 2 * Math.min(p, 1 - p))); }],
+    ];
+    total = phases.reduce((s, [d]) => s + d, 0);
+    return true;
+  }
+
+  const draw = t => {
+    t %= total;
+    for (const [d, f] of phases) { if (t < d) { f(t / d); return; } t -= d; }
+  };
+  const tick = now => { elapsed = now - startAt; draw(elapsed); raf = requestAnimationFrame(tick); };
+  const play = () => { if (raf || reduceMotion || !onScreen) return; startAt = performance.now() - elapsed; raf = requestAnimationFrame(tick); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+  const ready = () => {
+    if (!layout()) return;
+    svg.classList.add('ready');
+    if (reduceMotion) draw(0); else { draw(elapsed); play(); }
+  };
+  new ResizeObserver(() => { const going = !!raf; stop(); elapsed = 0; ready(); if (!going) draw(0); }).observe(box);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? play() : stop(); }).observe(box);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { stop(); ready(); });
+})();
+
+// ─── ALUMNI PATCH FLIP (About) ─────────────────────────────
+// Hover (or tap, or keyboard focus) turns a patch over to its ranking; letting go keeps it
+// turning the same way back to the front, then the angle quietly resets so it never winds up.
+$$('.alumni-school').forEach(li => {
+  const card = $('.flip-card', li);
+  if (!card) return;
+  let angle = 0, shown = false;
+  card.style.transform = 'rotateY(0deg)';
+  const show = want => {
+    if (want === shown) return;
+    shown = want;
+    angle += 180;
+    li.classList.toggle('flipped', want);
+    card.style.transform = `rotateY(${angle}deg)`;
+  };
+  card.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'transform' || shown || angle === 0) return;
+    card.style.transition = 'none';
+    angle = 0;
+    card.style.transform = 'rotateY(0deg)';
+    card.getBoundingClientRect();
+    card.style.transition = '';
+  });
+  li.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(true); });
+  li.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') show(false); });
+  li.addEventListener('pointerup', e => { if (e.pointerType === 'touch') show(!shown); });
+  li.addEventListener('focus', () => { if (li.matches(':focus-visible')) show(true); });
+  li.addEventListener('blur', () => show(false));
+  li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(!shown); } });
+});
 
 // ─── PROSPECTUS VIEWER (Sponsor) ───────────────────────────
 // "Read the prospectus" opens the pages in a themed window instead of the browser's PDF viewer.
