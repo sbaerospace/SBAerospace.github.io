@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500..800&amp;family=Figtree:ital,wght@0,400..800;1,400..600&amp;display=swap" />
-  <link rel="stylesheet" href="style.css?v=9.1" />
-  <script src="main.js?v=9.1" defer></script>
+  <link rel="stylesheet" href="style.css?v=9.5" />
+  <script src="main.js?v=9.5" defer></script>
   <script type="application/ld+json">
 [
   {
@@ -114,6 +114,21 @@
       <path d="M50 90 L68 99 L50 108 L32 99 Z" fill="#ffe28a" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M32 99 L50 108 L50 128 L32 119 Z" fill="#ffd04d" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M68 99 L50 108 L50 128 L68 119 Z" fill="#e3ab2c" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/></g></g></symbol>
+    <symbol id="survey" viewBox="0 0 140 150">
+      <path class="ani-scan" d="M70 88 L30 150 L110 150 Z" fill="#8fd0f4" opacity=".3"/>
+      <g filter="url(#ps)">
+        <path d="M6 32 L48 24 L48 50 L6 58 Z" fill="#2f6fb0" stroke="#5b96d1" stroke-width="1.2"/><path d="M27 28 V54 M6 45 L48 37" stroke="#5b96d1" stroke-width="1.2"/>
+        <path d="M134 32 L92 24 L92 50 L134 58 Z" fill="#2f6fb0" stroke="#5b96d1" stroke-width="1.2"/><path d="M113 28 V54 M134 45 L92 37" stroke="#5b96d1" stroke-width="1.2"/>
+        <rect x="46" y="35" width="48" height="5" fill="#a9bccf"/>
+        <rect x="52" y="20" width="36" height="58" rx="6" fill="#ffd04d" stroke="#1c2b3d" stroke-width="2"/>
+        <path d="M54 39 H86 M54 58 H86" stroke="#e3ab2c" stroke-width="3"/>
+        <path d="M70 20 V11" stroke="#1c2b3d" stroke-width="2"/>
+        <path d="M57 9 Q70 21 83 9 Z" fill="#f4f7fa" stroke="#a9bccf" stroke-width="1.5"/>
+        <rect x="61" y="77" width="18" height="9" rx="2" fill="#1c2b3d"/>
+        <circle cx="70" cy="88" r="6.5" fill="#1c3b5a" stroke="#1c2b3d" stroke-width="2"/><circle cx="67.8" cy="85.8" r="2" fill="#8fd0f4"/>
+      </g>
+      <circle class="ani-blink" cx="83" cy="9" r="2.6" fill="#ff5a4a"/>
+    </symbol>
     <symbol id="rocket" viewBox="0 0 60 190"><g class="ani-flame" style="opacity:var(--flame, 0)"><path d="M21 160 Q30 200 39 160 Z" fill="#ffd04d"/><path d="M25.5 160 Q30 184 34.5 160 Z" fill="#fff6d6"/></g><g filter="url(#ps)">
       <path d="M18 128 L2 168 L18 160 Z M42 128 L58 168 L42 160 Z" fill="#e8452c"/>
       <path d="M30 6 C40 18 42 32 42 46 L18 46 C18 32 20 18 30 6 Z" fill="#e8452c"/>
@@ -148,10 +163,10 @@
           <div class="nav-dropdown-menu" id="teamsMenu">
           <a href="teams.html#arc"><svg class="" aria-hidden="true" focusable="false"><use href="#rocket"/></svg>American Rocketry Challenge (2 teams)</a>
           <a href="teams.html#techrise"><svg class="" aria-hidden="true" focusable="false"><use href="#balloon"/></svg>NASA TechRise</a>
-          <a href="teams.html#drones-in-school"><svg class="" aria-hidden="true" focusable="false"><use href="#drone"/></svg>Drones in School Challenge</a>
+          <a href="teams.html#drone-team"><svg class="" aria-hidden="true" focusable="false"><use href="#drone"/></svg>Drone Team</a>
           <a href="teams.html#cubes-in-space"><svg class="" aria-hidden="true" focusable="false"><use href="#cube"/></svg>Cubes in Space</a>
           <a href="teams.html#genes-in-space"><svg class="" aria-hidden="true" focusable="false"><use href="#iss"/></svg>Genes in Space (2 teams)</a>
-          <a href="teams.html#aviation-design"><svg class="" aria-hidden="true" focusable="false"><use href="#plane"/></svg>Aviation Design Challenge</a>
+          <a href="teams.html#research-team"><svg class="" aria-hidden="true" focusable="false"><use href="#survey"/></svg>Research Team</a>
           </div>
         </div>
         <a href="tryouts.html">Tryouts</a>
@@ -173,10 +188,10 @@
     <div class="mobile-subnav">
       <a href="teams.html#arc">American Rocketry Challenge (2 teams)</a>
       <a href="teams.html#techrise">NASA TechRise</a>
-      <a href="teams.html#drones-in-school">Drones in School Challenge</a>
+      <a href="teams.html#drone-team">Drone Team</a>
       <a href="teams.html#cubes-in-space">Cubes in Space</a>
       <a href="teams.html#genes-in-space">Genes in Space (2 teams)</a>
-      <a href="teams.html#aviation-design">Aviation Design Challenge</a>
+      <a href="teams.html#research-team">Research Team</a>
     </div>
     <a href="tryouts.html">Tryouts</a>
     <a href="sponsor.html">Sponsor</a>
@@ -196,7 +211,7 @@
       <div class="hero-deco deco-plane" aria-hidden="true"><svg class="" aria-hidden="true" focusable="false"><use href="#plane"/></svg></div>
       <div class="wrap page-hero-grid">
         <div>
-          <h1 id="page-title">Projects and <span class="red">competitions</span></h1>
+          <h1 id="page-title">Our Work</h1>
           <p class="lede">Here's what we've designed, simulated, built, and flown, and we've tried to be clear about which is which.</p>
         </div>
         <figure class="hero-photo"><div class="shot"><img src="assets/photos/techrise-2026-team-1200.webp" srcset="assets/photos/techrise-2026-team-640.webp 640w, assets/photos/techrise-2026-team-1200.webp 1200w" sizes="(max-width: 1020px) 100vw, 50vw" width="1200" height="900" fetchpriority="high" data-lightbox="hero" data-caption="The TechRise team and Ms. Chishti with the Student Challenge certificate, 2026." alt="The SBHS Aerospace Club TechRise team standing in a school lab with advisor Ms. Chishti, who holds the NASA TechRise certificate" /></div><figcaption>The TechRise team and Ms. Chishti with the Student Challenge certificate, 2026.</figcaption></figure>
@@ -219,7 +234,7 @@
 
         <!-- ── HARDWARE ──────────────────────────────────── -->
         <div class="tab-panel active" id="tab-projects" role="tabpanel" aria-labelledby="tab-projects-btn">
-          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Hardware and flight code</h2>
+          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Hardware and Flight Code</h2>
           <div class="cards-grid">
 
             <article class="project-card reveal">
@@ -234,7 +249,7 @@
                   <img data-lightbox="airbrakes" data-full="assets/photos/rocket-cad-see-through-2000.webp" data-caption="Another CAD view of the rocket, with the body tube made see-through so you can see the parts inside." src="assets/photos/rocket-cad-see-through-1000.webp" loading="lazy" decoding="async" alt="CAD side view of a rocket with a gold nose cone and fins and a see-through copper body showing the parts inside" />
                 </div>
               <div class="project-card-body">
-                <h3>Airbrakes for the 2025-26 ARC rocket</h3>
+                <h3>Airbrakes for the 2025-26 ARC Rocket</h3>
                 <p>Four flaps fold out of a 3D-printed section of the airframe to add drag, so the rocket can slow itself down on the way to its 750&nbsp;ft target. Right now it only exists as CAD and code, so the picture is a render.</p>
                 <p>The second version of the CAD has the airbrake housing, flaps, flap joints, fin can, and a centering ring for the electronics bay, all saved as files we can 3D print. A servo moves the flaps, and Rocket++ decides when to open them.</p>
                 <a class="card-link" href="https://github.com/SBAerospace/CAD" target="_blank" rel="noopener noreferrer">CAD files on GitHub &rarr;</a>
@@ -250,7 +265,7 @@
                   <img data-lightbox="rocketplus" data-full="assets/photos/breadboard-sensor-test-1200.webp" data-caption="Testing sensors on a breadboard with an Arduino Nano and an MPU-6050." src="assets/photos/breadboard-sensor-test-600.webp" loading="lazy" decoding="async" alt="A breadboard with an Arduino Nano, an MPU-6050 motion sensor, and a pressure sensor connected with jumper wires" />
                 </div>
               <div class="project-card-body">
-                <h3>Rocket++ flight code</h3>
+                <h3>Rocket++ Flight Code</h3>
                 <p>Rocket++ is the C++ code that runs the airbrakes on an Arduino-compatible board. It reads a BME280 barometer and an MPU6050 accelerometer, estimates how high the rocket will go, and deploys the brakes to aim for 750&nbsp;ft (228.6&nbsp;m).</p>
                 <p>The screenshot is from an early version, before the mass and drag numbers were set for a specific rocket.</p>
                 <a class="card-link" href="https://github.com/SBAerospace/Airbrakes" target="_blank" rel="noopener noreferrer">Code on GitHub &rarr;</a>
@@ -272,7 +287,7 @@
                   <img data-lightbox="ndvi" data-full="assets/photos/techrise-soldering-1600.webp" data-caption="Practicing soldering for the payload build. February 2026." src="assets/photos/techrise-soldering-800.webp" loading="lazy" decoding="async" alt="A team member soldering at a workbench with a blue silicone mat" />
                 </div>
               <div class="project-card-body">
-                <h3>NDVI payload for NASA TechRise</h3>
+                <h3>NDVI Payload for NASA TechRise</h3>
                 <p>This is our TechRise payload, and it measures how much visible and near-infrared light comes off the ground. That's what you need to calculate NDVI, which is a pretty standard way to measure plant health.</p>
                 <p>It uses an AS7343 spectral sensor, a TSL2591 light sensor, a BME280, and an MPU6050. Once a second it writes the World View balloon's flight data and every sensor reading to an SD card. The Python code keeps logging even if a sensor fails, and LEDs show what state it's in.</p>
                 <a class="card-link" href="https://github.com/SBAerospace/NDVI-Mapping" target="_blank" rel="noopener noreferrer">Payload code on GitHub &rarr;</a>
@@ -289,7 +304,7 @@
                   <img data-lightbox="arc-rockets" data-full="assets/photos/arc-2024-finals-launch-1500.webp" data-caption="Liftoff at the 2024 National Finals. Photo: American Rocketry Challenge." src="assets/photos/arc-2024-finals-launch-600.webp" loading="lazy" decoding="async" alt="Club members watch their yellow-finned rocket leave the pad at the 2024 American Rocketry Challenge National Finals" />
                 </div>
               <div class="project-card-body">
-                <h3>ARC competition rockets</h3>
+                <h3>ARC Competition Rockets</h3>
                 <p>Every season, a club team builds a rocket for the American Rocketry Challenge. It has to carry a raw egg to a set altitude, stay up for a set amount of time, and bring the egg back without a crack. Our teams flew at the National Finals in 2024, 2025, and 2026.</p>
                 <p>The photo is this year's build on the pad at the World Space Week launch at North Branch Park in October 2026.</p>
               </div>
@@ -300,7 +315,7 @@
 
         <!-- ── SIMULATION & TOOLS ──────────────────────────── -->
         <div class="tab-panel" id="tab-research" role="tabpanel" aria-labelledby="tab-research-btn">
-          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Simulation and design tools</h2>
+          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Simulation and Design Tools</h2>
           <div class="cards-grid">
 
             <article class="project-card reveal">
@@ -333,7 +348,7 @@
                   alt="OpenRocket side view of the club's ARC 2027 rocket design, 89.5 cm long, with its center of gravity and center of pressure marked" />
               </div>
               <div class="project-card-body">
-                <h3>OpenRocket model for ARC 2027</h3>
+                <h3>OpenRocket Model for ARC 2027</h3>
                 <p>Before we build anything, we model the rocket in OpenRocket, which tells us whether it's stable and how high and how long it should fly compared to the ARC targets. This is our model for the 2027 rocket. It's 89.5&nbsp;cm long and 640&nbsp;g with the motor, with 1.78 calibers of stability, and on an F32T-6 motor the simulation puts apogee at 236&nbsp;m (about 775&nbsp;ft). People who tried out for simulation did the same kind of work.</p>
               </div>
             </article>
@@ -343,7 +358,7 @@
 
         <!-- ── COMPETITIONS ────────────────────────────────── -->
         <div class="tab-panel" id="tab-competition" role="tabpanel" aria-labelledby="tab-competition-btn">
-          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Competition results<span class="fn" aria-hidden="true">*</span></h2>
+          <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Competition Results<span class="fn" aria-hidden="true">*</span></h2>
           <p style="color: var(--text-2); max-width: 680px; margin-bottom: 1.75rem; line-height: 1.65;">
             Here's how we've done so far, including the trip to the National Finals where one of our teams placed 50th out of 100.
             <span class="footnote" style="display: block; margin-top: 0.6rem;"><span class="fn" aria-hidden="true">*</span> Our members earned the 2024 to 2026 results while competing as South Brunswick Aerospace Club, the nonprofit we were part of before the ARC team moved to the school club.</span>
@@ -407,8 +422,8 @@
 
             <article class="project-card reveal">
               <div class="project-card-body">
-                <h3>This season (2026-27)</h3>
-                <p>Our competitive teams are working on the American Rocketry Challenge (two teams), NASA TechRise, the Drones in School Challenge, Cubes in Space, Genes in Space (two teams), and the Aviation Design Challenge.</p>
+                <h3>This Season (2026-27)</h3>
+                <p>Our competitive teams are working on the American Rocketry Challenge (two teams), NASA TechRise, Cubes in Space, and Genes in Space (two teams). The drone team is building its own drone for a research project and hasn't picked a competition yet, and our research team had a paper accepted to the AAAI 2027 GSR-VLM Workshop.</p>
                 <a class="card-link" href="teams.html">See each team &rarr;</a>
               </div>
             </article>
@@ -432,7 +447,7 @@
             <p class="foot-meeting"><b>Next general meeting:</b> <span data-meeting>Wednesday, January 13</span>, 2:30 to 4:00 PM</p>
           </div>
         </div>
-        <nav class="foot-col" aria-label="Site pages">
+        <nav class="foot-col foot-explore" aria-label="Site pages">
           <h4>Explore</h4>
           <div class="foot-links two">
             <a href="index.html">Home</a>

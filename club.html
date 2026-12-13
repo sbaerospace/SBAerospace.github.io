@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500..800&amp;family=Figtree:ital,wght@0,400..800;1,400..600&amp;display=swap" />
-  <link rel="stylesheet" href="style.css?v=9.1" />
-  <script src="main.js?v=9.1" defer></script>
+  <link rel="stylesheet" href="style.css?v=9.5" />
+  <script src="main.js?v=9.5" defer></script>
   <style>
     /* ── Competition matrix table ── */
     .comp-table-wrap { overflow-x: auto; }
@@ -197,6 +197,21 @@
       <path d="M50 90 L68 99 L50 108 L32 99 Z" fill="#ffe28a" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M32 99 L50 108 L50 128 L32 119 Z" fill="#ffd04d" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M68 99 L50 108 L50 128 L68 119 Z" fill="#e3ab2c" stroke="#1c2b3d" stroke-width="1.6" stroke-linejoin="round"/></g></g></symbol>
+    <symbol id="survey" viewBox="0 0 140 150">
+      <path class="ani-scan" d="M70 88 L30 150 L110 150 Z" fill="#8fd0f4" opacity=".3"/>
+      <g filter="url(#ps)">
+        <path d="M6 32 L48 24 L48 50 L6 58 Z" fill="#2f6fb0" stroke="#5b96d1" stroke-width="1.2"/><path d="M27 28 V54 M6 45 L48 37" stroke="#5b96d1" stroke-width="1.2"/>
+        <path d="M134 32 L92 24 L92 50 L134 58 Z" fill="#2f6fb0" stroke="#5b96d1" stroke-width="1.2"/><path d="M113 28 V54 M134 45 L92 37" stroke="#5b96d1" stroke-width="1.2"/>
+        <rect x="46" y="35" width="48" height="5" fill="#a9bccf"/>
+        <rect x="52" y="20" width="36" height="58" rx="6" fill="#ffd04d" stroke="#1c2b3d" stroke-width="2"/>
+        <path d="M54 39 H86 M54 58 H86" stroke="#e3ab2c" stroke-width="3"/>
+        <path d="M70 20 V11" stroke="#1c2b3d" stroke-width="2"/>
+        <path d="M57 9 Q70 21 83 9 Z" fill="#f4f7fa" stroke="#a9bccf" stroke-width="1.5"/>
+        <rect x="61" y="77" width="18" height="9" rx="2" fill="#1c2b3d"/>
+        <circle cx="70" cy="88" r="6.5" fill="#1c3b5a" stroke="#1c2b3d" stroke-width="2"/><circle cx="67.8" cy="85.8" r="2" fill="#8fd0f4"/>
+      </g>
+      <circle class="ani-blink" cx="83" cy="9" r="2.6" fill="#ff5a4a"/>
+    </symbol>
     <symbol id="rocket" viewBox="0 0 60 190"><g class="ani-flame" style="opacity:var(--flame, 0)"><path d="M21 160 Q30 200 39 160 Z" fill="#ffd04d"/><path d="M25.5 160 Q30 184 34.5 160 Z" fill="#fff6d6"/></g><g filter="url(#ps)">
       <path d="M18 128 L2 168 L18 160 Z M42 128 L58 168 L42 160 Z" fill="#e8452c"/>
       <path d="M30 6 C40 18 42 32 42 46 L18 46 C18 32 20 18 30 6 Z" fill="#e8452c"/>
@@ -231,10 +246,10 @@
           <div class="nav-dropdown-menu" id="teamsMenu">
           <a href="teams.html#arc"><svg class="" aria-hidden="true" focusable="false"><use href="#rocket"/></svg>American Rocketry Challenge (2 teams)</a>
           <a href="teams.html#techrise"><svg class="" aria-hidden="true" focusable="false"><use href="#balloon"/></svg>NASA TechRise</a>
-          <a href="teams.html#drones-in-school"><svg class="" aria-hidden="true" focusable="false"><use href="#drone"/></svg>Drones in School Challenge</a>
+          <a href="teams.html#drone-team"><svg class="" aria-hidden="true" focusable="false"><use href="#drone"/></svg>Drone Team</a>
           <a href="teams.html#cubes-in-space"><svg class="" aria-hidden="true" focusable="false"><use href="#cube"/></svg>Cubes in Space</a>
           <a href="teams.html#genes-in-space"><svg class="" aria-hidden="true" focusable="false"><use href="#iss"/></svg>Genes in Space (2 teams)</a>
-          <a href="teams.html#aviation-design"><svg class="" aria-hidden="true" focusable="false"><use href="#plane"/></svg>Aviation Design Challenge</a>
+          <a href="teams.html#research-team"><svg class="" aria-hidden="true" focusable="false"><use href="#survey"/></svg>Research Team</a>
           </div>
         </div>
         <a href="tryouts.html">Tryouts</a>
@@ -256,10 +271,10 @@
     <div class="mobile-subnav">
       <a href="teams.html#arc">American Rocketry Challenge (2 teams)</a>
       <a href="teams.html#techrise">NASA TechRise</a>
-      <a href="teams.html#drones-in-school">Drones in School Challenge</a>
+      <a href="teams.html#drone-team">Drone Team</a>
       <a href="teams.html#cubes-in-space">Cubes in Space</a>
       <a href="teams.html#genes-in-space">Genes in Space (2 teams)</a>
-      <a href="teams.html#aviation-design">Aviation Design Challenge</a>
+      <a href="teams.html#research-team">Research Team</a>
     </div>
     <a href="tryouts.html">Tryouts</a>
     <a href="sponsor.html">Sponsor</a>
@@ -279,7 +294,7 @@
       <div class="hero-deco deco-cube" aria-hidden="true"><svg class="" aria-hidden="true" focusable="false"><use href="#cube"/></svg></div>
       <div class="wrap page-hero-grid">
         <div>
-          <h1 id="page-title">Who runs the club and <span class="red">how to join</span></h1>
+          <h1 id="page-title">Board and Membership</h1>
           <p class="lede">This is where you can see who runs the club, how membership works, the skills we teach, and every team we have this year.</p>
         </div>
         <figure class="hero-photo"><div class="shot"><img src="assets/photos/members-arc-rocket-field-1600.webp" srcset="assets/photos/members-arc-rocket-field-800.webp 800w, assets/photos/members-arc-rocket-field-1600.webp 1600w" sizes="(max-width: 1020px) 100vw, 50vw" width="1600" height="1200" fetchpriority="high" style="object-position:center 40%;" data-lightbox="hero" data-caption="Members with this year's ARC rocket and two ULA model rockets." alt="Eight club members standing behind a table in a grass field with a red and yellow competition rocket between two white ULA model rockets" /></div><figcaption>Members with this year's ARC rocket and two ULA model rockets.</figcaption></figure>
@@ -290,7 +305,7 @@
     <section class="section" id="board" style="padding-top: 40px;">
       <div class="container">
         <div class="section-header reveal">
-          <h2 class="section-title">The board</h2>
+          <h2 class="section-title">The Board</h2>
           <p class="section-sub">Students run the club, with help from our club advisor, Ms. Chishti.</p>
         </div>
         <div class="board-officers reveal">
@@ -304,13 +319,13 @@
             <div class="team-initials" aria-hidden="true">SA</div>
             <h3>Samuel Asefa</h3>
             <div class="board-role">Vice President</div>
-            <div class="board-teams">Club operations and all 8 competition teams</div>
+            <div class="board-teams">Club operations and all 7 competition teams</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">AV</div>
             <h3>Atharva Vignesh</h3>
             <div class="board-role">Vice President</div>
-            <div class="board-teams">Club operations and all 8 competition teams</div>
+            <div class="board-teams">Club operations and all 7 competition teams</div>
           </div>
         </div>
         <div class="board-members reveal">
@@ -318,31 +333,31 @@
             <div class="team-initials" aria-hidden="true">PY</div>
             <h3>Pranav Yogeswaran</h3>
             <div class="board-role">Captain</div>
-            <div class="board-teams">NASA TechRise and Genes in Space</div>
+            <div class="board-teams">NASA TechRise</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">KS</div>
             <h3>Krish Saravanakumar</h3>
             <div class="board-role">Captain</div>
-            <div class="board-teams">Cubes in Space and Aviation Design Challenge</div>
+            <div class="board-teams">Cubes in Space</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">PG</div>
             <h3>Pranav Gentela</h3>
             <div class="board-role">Captain</div>
-            <div class="board-teams">Drones in School and Genes in Space</div>
+            <div class="board-teams">Genes in Space</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">KM</div>
             <h3>Kunsh Mittal</h3>
             <div class="board-role">Co-captain</div>
-            <div class="board-teams">American Rocketry Challenge and Drones in School</div>
+            <div class="board-teams">American Rocketry Challenge and Drone Team</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">PK</div>
             <h3>Prabhav Kongara</h3>
             <div class="board-role">Co-captain</div>
-            <div class="board-teams">American Rocketry Challenge and Drones in School</div>
+            <div class="board-teams">American Rocketry Challenge and Drone Team</div>
           </div>
           <div class="board-card">
             <div class="team-initials" aria-hidden="true">YD</div>
@@ -359,7 +374,7 @@
     <section class="section section-band" id="join">
       <div class="container">
         <div class="section-header reveal">
-          <h2 class="section-title">Join the club</h2>
+          <h2 class="section-title">Join the Club</h2>
           <p class="section-sub">Any SBHS student can join as a general member, and you don't need any experience. More than 155 students have joined so far, and a smaller group of them also compete on our teams. Since this year's tryouts are over, general membership is the way to get in right now.</p>
         </div>
 
@@ -376,7 +391,7 @@
           </div>
           <div class="join-step">
             <span class="join-step-num" aria-hidden="true">2</span>
-            <h3>Come to a meeting</h3>
+            <h3>Come to a Meeting</h3>
             <p>General meetings are once a month after school, from 2:30 to 4:00 PM. The next one is:</p>
             <ul class="join-dates">
               <li>Wednesday, January 13</li>
@@ -385,16 +400,16 @@
           </div>
           <div class="join-step">
             <span class="join-step-num" aria-hidden="true">3</span>
-            <h3>Keep coming</h3>
+            <h3>Keep Coming</h3>
             <p>If you meet the club's requirements, it can go on your transcript. The <a href="https://docs.google.com/document/d/1rItyYDv6nXclFtqPGv5u8PPOAHr7BM8OMZgJ0leglac/edit" target="_blank" rel="noopener noreferrer">club info doc</a> has the details.</p>
           </div>
         </div>
 
-        <h3 class="join-subhead reveal">General and competitive members</h3>
+        <h3 class="join-subhead reveal">General and Competitive Members</h3>
         <div class="membership-grid reveal">
           <div class="membership-card">
             <div>
-              <h3 class="membership-title">General members</h3>
+              <h3 class="membership-title">General Members</h3>
               <p class="membership-dues"><b>$15</b> dues</p>
               <ul class="membership-features" style="margin: 0.75rem 0;">
                 <li>Attend monthly club meetings</li>
@@ -407,7 +422,7 @@
           </div>
           <div class="membership-card">
             <div>
-              <h3 class="membership-title">Competitive members</h3>
+              <h3 class="membership-title">Competitive Members</h3>
               <p class="membership-dues"><b>$55</b> dues</p>
               <ul class="membership-features" style="margin: 0.75rem 0;">
                 <li>Everything general members do</li>
@@ -425,7 +440,7 @@
     <section class="section" id="skills">
       <div class="container">
         <div class="section-header reveal">
-          <h2 class="section-title">Technical skill areas</h2>
+          <h2 class="section-title">Technical Skill Areas</h2>
           <p class="section-sub">We use these nine skill areas to place people on competition teams, and the numbers match the team table below and the tryout assignments.</p>
         </div>
         <div class="skill-list reveal">
@@ -446,7 +461,7 @@
     <section class="section section-band" id="competitions">
       <div class="container">
         <div class="reveal" style="max-width: 720px; margin-bottom: 2.25rem;">
-          <h2 class="section-title">Competition teams for 2026-27</h2>
+          <h2 class="section-title">Competition Teams for 2026-27</h2>
           <p style="color: var(--text-2); line-height: 1.7;">This is up to date as of November 2026. The teams marked as formed came out of this year's tryouts and haven't competed yet, and you can click any competition to see that team.</p>
         </div>
 
@@ -482,8 +497,8 @@
               </tr>
               <tr>
                 <td>
-                  <a class="comp-team-link" href="teams.html#drones-in-school">Drones in School Challenge &rarr;</a>
-                  <a class="comp-link" href="https://www.dronesinschool.com/" target="_blank" rel="noopener noreferrer">dronesinschool.com</a>
+                  <a class="comp-team-link" href="teams.html#drone-team">Drone Team &rarr;</a>
+                  <span class="comp-link">Competition not decided yet</span>
                 </td>
                 <td><span class="comp-status"><span class="status-dot active"></span>Formed</span></td>
                 <td>1. CAD, 3. Computer Science, 4. Electronics, 5. Mechanical</td>
@@ -509,12 +524,12 @@
               </tr>
               <tr>
                 <td>
-                  <a class="comp-team-link" href="teams.html#aviation-design">Aviation Design Challenge &rarr;</a>
-                  <a class="comp-link" href="https://gama.aero/opportunities-in-ga/aviation-challenge/" target="_blank" rel="noopener noreferrer">gama.aero</a>
+                  <a class="comp-team-link" href="teams.html#research-team">Research Team &rarr;</a>
+                  <span class="comp-link">AAAI 2027 GSR-VLM Workshop</span>
                 </td>
-                <td><span class="comp-status"><span class="status-dot active"></span>Formed</span></td>
-                <td>6. Physics, 2. Simulation, 9. Research</td>
-                <td>None yet</td>
+                <td><span class="comp-status"><span class="status-dot active"></span>Active</span><span class="status-note">Paper accepted in December 2026</span></td>
+                <td>3. Computer Science, 9. Research</td>
+                <td>Paper accepted to the AAAI 2027 GSR-VLM Workshop</td>
               </tr>
             </tbody>
           </table>
@@ -536,7 +551,7 @@
             <p class="foot-meeting"><b>Next general meeting:</b> <span data-meeting>Wednesday, January 13</span>, 2:30 to 4:00 PM</p>
           </div>
         </div>
-        <nav class="foot-col" aria-label="Site pages">
+        <nav class="foot-col foot-explore" aria-label="Site pages">
           <h4>Explore</h4>
           <div class="foot-links two">
             <a href="index.html">Home</a>
