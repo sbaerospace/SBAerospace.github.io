@@ -1,96 +1,209 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
+                          <url>
     <loc>https://sbaerospace.vercel.app/</loc>
-    <lastmod>2026-10-17</lastmod>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-launch-1200.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-team-certificate-1600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2024-finals-launch-1000.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-team-1400.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sbaerospace.vercel.app/about.html</loc>
-    <lastmod>2026-10-17</lastmod>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-team-certificate-1600.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sbaerospace.vercel.app/projects.html</loc>
-    <lastmod>2026-10-17</lastmod>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-cad-700.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/rocketplus-code-1000.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/ndvi-payload-prototype-1600.webp</image:loc>
-    </image:image>
+    <lastmod>2026-12-13</lastmod>
+    <priority>1.0</priority>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2027-build-pad-480.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-wiring-800.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-cfd-1234.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/rocketplus-code-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-launch-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-2026-team-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-cad-700.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/ndvi-payload-1000.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/circuitspace-1200.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/openrocket-arc-2027-2000.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2026-finals-team-964.webp</image:loc>
-    </image:image>
   </url>
   <url>
-    <loc>https://sbaerospace.vercel.app/club.html</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://sbaerospace.vercel.app/teams.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <loc>https://sbaerospace.vercel.app/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-launch-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-team-certificate-1600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-weekly-meeting-1600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-payload-check-1600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-wiring-1600.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-build-session-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
+    <loc>https://sbaerospace.vercel.app/projects.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-2026-team-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-cad-700.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-cfd-1234.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-rocket-cad-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/airbrake-section-cutaway-700.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/rocket-cad-see-through-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/rocketplus-code-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/breadboard-sensor-test-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-weekly-meeting-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-payload-check-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/ndvi-payload-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-payload-foam-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-wiring-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-electronics-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-soldering-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2027-build-pad-480.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-launch-640.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2024-finals-launch-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/circuitspace-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/openrocket-arc-2027-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-team-certificate-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-build-session-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-solder-station-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2026-finals-team-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-team-1400.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sbaerospace.vercel.app/club.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/members-arc-rocket-field-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sbaerospace.vercel.app/teams.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-team-1400.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-launch-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2025-finals-team-800.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2024-finals-launch-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2027-build-pad-480.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-team-certificate-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-weekly-meeting-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-payload-check-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-wiring-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-build-session-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-electronics-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-soldering-800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-solder-station-800.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sbaerospace.vercel.app/tryouts.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-weekly-meeting-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://sbaerospace.vercel.app/sponsor.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://sbaerospace.vercel.app/assets/photos/arc-2024-finals-launch-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/techrise-build-session-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://sbaerospace.vercel.app/contact.html</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://sbaerospace.vercel.app/tryouts.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sbaerospace.vercel.app/assets/photos/snow-launch-616.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
